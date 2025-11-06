@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="./img/icon.png" type="image/x-icon">
+  <link rel="stylesheet" href="./style.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
+
+  <script src="https://www.gstatic.com/firebasejs/8.3.3/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.3.3/firebase-database.js"></script>
+   <script src="https://www.gstatic.com/firebasejs/8.3.3/firebase-auth.js"></script>
+
+  <title>ZAMAIR FRAGRANCES</title>
+</head>
+
+<body onload="onLoad()">
+  <!-- NAVBAR STARTS -->
+  <nav class="navbar navbar-expand-lg bg-body-tertiary py-0">
+    <div class="container-fluid bg-black px-5 py-2">
+      <a class="navbar-brand m-0" href="#"><img src="./img/logo.png" class="p-2" width="170" alt=""></a>
+      <button class="navbar-toggler p-0 m-0" type="button" data-bs-toggle="collapse"
+        data-bs-target="#navbarTogglerDemo02" aria-controls="navbarTogglerDemo02" aria-expanded="false"
+        aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarTogglerDemo02">
+        <ul class="navbar-nav ms-auto me-0 mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link text-white mx-2" aria-current="page" href="#" style="color: goldenrod !important;">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white mx-2" href="./shop.html">Shop</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white mx-2" href="./about.html">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white mx-2" href="./contact.html">Contact</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white mx-2" data-bs-toggle="offcanvas" data-bs-target="#offcanvasLogin"
+              aria-controls="offcanvasLogin">
+              Login
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white mx-2 cart-trigger" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight"
+              aria-controls="offcanvasRight" >
+              <i class="fa-solid fa-cart-shopping" id="cartIcon" style="color:#ffffff;"></i>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <!-- NAVBAR ENDS -->
+  <!-- BANNER SECTION -->
+  <div>
+    <img src="./img/banner.webp" class="img-fluid w-100" alt="Banner Image">
+  </div>
+  <!-- BANNER SECTION ENDS-->
+  <!-- SALE SECTION -->
+  <section class="text-center">
+    <div>
+      <h1 class="text-center my-4">"Exclusive 11.11 Sale Deals"</h1>
+    </div>
+    <div class="swiper py-4 d-flex justify-content-center align-items-center">
+      <div class="card-wrapper">
+        <div class="swiper-wrapper ">
+          <!-- Slide 1 -->
+          <div class="card swiper-slide border-0">
+            <img src="./img/aventus eternity.webp" class="card-img-top" alt="Aventus By Zamair">
+            <div class="card-body">
+              <p class="card-title text-center">Aventus By Zamair, Get Eternity 50ml Free</p>
+              <p class="card-text text-center"><del style="text-decoration-color: red;">Rs3,850</del>
+                <span>Rs2,999</span>
+              </p>
+              <div class="text-center">
+                <a href="#" class="btn btn-dark rounded-5 px-4 py-2 add-to-cart" data-name="Aventus By Zamair"
+                  data-price="2999">Add to cart</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="card swiper-slide border-0">
+            <img src="./img/aventus eternity.webp" class="card-img-top" alt="Royal Oud By Zamair">
+            <div class="card-body">
+              <p class="card-title text-center">Royal Oud By Zamair</p>
+              <p class="card-text text-center"><del style="text-decoration-color: red;">Rs3,500</del>
+                <span>Rs2,799</span>
+              </p>
+              <div class="text-center">
+                <a href="#" class="btn btn-dark rounded-5 px-4 py-2 add-to-cart" data-name="Royal Oud By Zamair"
+                  data-price="2799">Add to cart</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="card swiper-slide border-0">
+            <img src="./img/aventus eternity.webp" class="card-img-top" alt="Bleu De Chanel By Zamair">
+            <div class="card-body">
+              <p class="card-title text-center">Bleu De Chanel By Zamair</p>
+              <p class="card-text text-center"><del style="text-decoration-color: red;">Rs3,200</del>
+                <span>Rs2,599</span>
+              </p>
+              <div class="text-center">
+                <a href="#" class="btn btn-dark rounded-5 px-4 py-2 add-to-cart" data-name="Bleu De Chanel By Zamair"
+                  data-price="2599">Add to cart</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 4 -->
+          <div class="card swiper-slide border-0">
+            <img src="./img/aventus eternity.webp" class="card-img-top" alt="Sauvage By Zamair">
+            <div class="card-body">
+              <p class="card-title text-center">Sauvage By Zamair</p>
+              <p class="card-text text-center"><del style="text-decoration-color: red;">Rs3,100</del>
+                <span>Rs2,499</span>
+              </p>
+              <div class="text-center">
+                <a href="#" class="btn btn-dark rounded-5 px-4 py-2 add-to-cart" data-name="Sauvage By Zamair"
+                  data-price="2499">Add to cart</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 5 -->
+          <div class="card swiper-slide border-0">
+            <img src="./img/aventus eternity.webp" class="card-img-top" alt="Eternity By Zamair">
+            <div class="card-body">
+              <p class="card-title text-center">Eternity By Zamair</p>
+              <p class="card-text text-center"><del style="text-decoration-color: red;">Rs2,800</del>
+                <span>Rs2,299</span>
+              </p>
+              <div class="text-center">
+                <a href="#" class="btn btn-dark rounded-5 px-4 py-2 add-to-cart" data-name="Eternity By Zamair"
+                  data-price="2299">Add to cart</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 6 -->
+          <div class="card swiper-slide border-0">
+            <img src="./img/aventus eternity.webp" class="card-img-top" alt="Noir By Zamair">
+            <div class="card-body">
+              <p class="card-title text-center">Noir By Zamair</p>
+              <p class="card-text text-center"><del style="text-decoration-color: red;">Rs3,000</del>
+                <span>Rs2,399</span>
+              </p>
+              <div class="text-center">
+                <a href="#" class="btn btn-dark rounded-5 px-4 py-2 add-to-cart" data-name="Noir By Zamair"
+                  data-price="2399">Add to cart</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 7 -->
+          <div class="card swiper-slide border-0">
+            <img src="./img/aventus eternity.webp" class="card-img-top" alt="Aqua Di Gio By Zamair">
+            <div class="card-body">
+              <p class="card-title text-center">Aqua Di Gio By Zamair</p>
+              <p class="card-text text-center"><del style="text-decoration-color: red;">Rs3,300</del>
+                <span>Rs2,699</span>
+              </p>
+              <div class="text-center">
+                <a href="#" class="btn btn-dark rounded-5 px-4 py-2 add-to-cart" data-name="Aqua Di Gio By Zamair"
+                  data-price="2699">Add to cart</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 8 -->
+          <div class="card swiper-slide border-0">
+            <img src="./img/aventus eternity.webp" class="card-img-top" alt="Tobacco Vanille By Zamair">
+            <div class="card-body">
+              <p class="card-title text-center">Tobacco Vanille By Zamair</p>
+              <p class="card-text text-center"><del style="text-decoration-color: red;">Rs3,600</del>
+                <span>Rs2,899</span>
+              </p>
+              <div class="text-center">
+                <a href="#" class="btn btn-dark rounded-5 px-4 py-2 add-to-cart" data-name="Tobacco Vanille By Zamair"
+                  data-price="2899">Add to cart</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Add Pagination -->
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+      </div>
+    </div>
+    <a href="./shop.html" class="btn btn-dark rounded-5 d-inline-block my-3 px-4 py-2">Read More</a>
+  </section>
+  <!-- SALE SECTION ENDS-->
+  <!-- NEW ARRIVALS SECTION STARTS-->
+  <section class=" pt-5 new-arrival">
+    <div class="container">
+      <h1 class="my-3 text-center">New Arrivals</h1>
+      <p class="my-4 text-center">Explore our latest fragrance releases—crafted to leave a lasting impression and
+        elevate your scent
+        wardrobe.</p>
+      <div class="card mb-3 border-0 py-2 py-md-4">
+        <div class="row g-0">
+          <div class="col-md-4">
+            <img src="./img/WHITE-OUD-MODEL-PICTURE.jpg" class="img-fluid rounded-2 border border-5 border-black"
+              alt="...">
+          </div>
+          <div class="col-md-8">
+            <div class="card-body d-flex flex-column justify-content-center h-100 px-4 px-md-5 w-100">
+              <h1 class="card-title ms-0 ms-md-5">WHITE OUD</h1>
+              <p class="card-text py-4 ms-0 ms-md-5">
+                WHITE OUD
+                A delicate balance of purity and depth, White Oud redefines luxury with its smooth fusion of creamy
+                woods, soft florals, and a whisper of rich oud. The result is a clean, elegant, and balanced fragrance
+                perfect for those who favor elegance over excess.</p>
+              <div><a href="./shop.html" class="btn btn-dark px-4 py-2 rounded-5 ms-0 ms-md-5">Shop</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card mb-3 border-0  py-2 py-md-4">
+        <div class="row g-0 ">
+          <div class="col-md-8 order-2 order-md-1">
+            <div class="card-body d-flex flex-column justify-content-center h-100 px-4 px-md-5 w-100">
+              <h1 class="card-title me-0 me-md-5">AVENTUS BY ZAMAIR</h1>
+              <p class="card-text py-4 me-0 me-md-5">
+                Inspired by the iconic Creed Aventus, Aventus by Zamair captures the bold, masculine essence of power
+                and success. With notes of pineapple, birch, and musk, this impression offers the same charismatic
+                energy at a fraction of the price.</p>
+              <div><a href="./shop.html" class="btn btn-dark px-4 py-2 rounded-5 me-0 me-md-5">Shop</a></div>
+            </div>
+          </div>
+          <div class="col-md-4 order-1 order-md-2">
+            <img src="./img/AVENTUS-MODEL-PICTURE.jpg" class="img-fluid rounded-2 border border-5 border-black "
+              alt="...">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- NEW ARRIVALS SECTION ENDS-->
+  <!-- DISCOVER SECTION STARTS-->
+  <section class="container py-4">
+    <h1 class="text-center">Discover Your Signature Scent</h1>
+    <p class="text-center py-3 fs-5">Discover our curated fragrance collection, crafted to embody elegance and
+      sophistication in
+      every scent.</p>
+    <div class="row justify-content-center align-items-center gap-4 mx-auto my-5">
+      <div class="card col-md-12 col-md-4 p-0 text-center rounded-3" style="width: 21rem;">
+        <img src="./img/signatureScent.webp" class="card-img-top p-2" alt="...">
+        <div class="card-body">
+          <h3 class="card-title">Signature Scents</h3>
+          <p class="card-text py-3">Immerse yourself in our unique signature scents. Each fragrance tells a story,
+            combining rare ingredients for a truly memorable experience.</p>
+        </div>
+      </div>
+      <div class="card col-md-12 col-md-4 p-0 text-center rounded-3" style="width: 21rem;">
+        <img src="./img/luxurySets.webp" class="card-img-top p-2" alt="...">
+        <div class="card-body">
+          <h3 class="card-title">Luxury Sets</h3>
+          <p class="card-text py-3">Discover our luxurious fragrance sets, perfect for gifting or personal indulgence,
+            crafted to delight the senses and elevate any occasion.</p>
+        </div>
+      </div>
+      <div class="card col-md-12 col-md-4 p-0 text-center rounded-3" style="width: 21rem;">
+        <img src="./img/customBlends.webp" class="card-img-top p-2" alt="...">
+        <div class="card-body">
+          <h3 class="card-title">Custom Blends</h3>
+          <p class="card-text py-3">Create your own distinct fragrance with our custom blend service, allowing you to
+            design a scent that reflects your personal narrative.</p>
+        </div>
+      </div>
+    </div>
+    <div class="row justify-content-center align-items-center gap-4 mx-auto">
+      <div class="card col-md-12 col-md-4 py-3 border-0 text-center rounded-3" style="width: 21rem;">
+        <div class="mx-auto w-100"><img src="./img/sheild.png" alt="" width="50"></div>
+        <div class="card-body">
+          <h3 class="card-title">7 Days Easy Return Policy</h3>
+          <p class="card-text py-3">Shop stress-free with our easy 7-day return policy—if you’re not satisfied, send
+            it back with no questions asked.</p>
+        </div>
+      </div>
+      <div class="card col-md-12 col-md-4 py-3 border-0 text-center rounded-3" style="width: 21rem;">
+        <div class="mx-auto w-100"> <img src="./img/shipping.png" alt="" width="50"></div>
+        <div class="card-body">
+          <h3 class="card-title">True Long Lasting Fragrances</h3>
+          <p class="card-text py-3">Our premium fragrances are designed to last all day, so you stay fresh and
+            confident from morning to night.</p>
+        </div>
+      </div>
+      <div class="card col-md-12 col-md-4 py-3 border-0 text-center rounded-3" style="width: 21rem;">
+
+        <div class="mx-auto w-100"><img src="./img/spray.png" alt="" width="50"></div>
+        <div class="card-body">
+          <h3 class="card-title">Quick & Reliable Delivery</h3>
+          <p class="card-text py-3">Enjoy fast, reliable delivery that gets your favorite scents to your doorstep
+            without unnecessary delays.</p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+  <!-- DISCOVER SECTION ENDS-->
+  <!-- JOURNEY -->
+  <div class="backdrop">
+    <div class="overlay">
+      <div class="container card mb-3 border-0  p-3 p-md-5">
+        <div class="row g-0 ">
+          <div class="col-lg-5">
+            <img src="./img/journey.webp" class="img-fluid rounded-2 border border-2" alt="...">
+          </div>
+          <div class="col-lg-7">
+            <div class="card-body d-flex flex-column justify-content-center h-100 ms-0 ms--5 w-100 text-light">
+              <h1 class="card-title ms-0 ms-lg-5">The Artisan Journey of Zamair Fragrances</h1>
+              <p class="card-text py-2 ms-0 ms-lg-5">
+                With over a decade of experience in the luxury fragrance industry, Zamair Fragrances has mastered the
+                art of perfume creation. Our team of expert artisans sources rare ingredients from around the globe,
+                ensuring each fragrance is a unique masterpiece. We are dedicated to continuous innovation and
+                craftsmanship, crafting scents that resonate with the connoisseurs’ refined tastes.</p>
+              <div><a href="" class="btn px-4 py-2 rounded-5 ms-0 ms-md-5 btn-light">Learn More</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+  </div>
+  <!-- JOURNEY ENDS-->
+  <!-- REVIEWS SECTION -->
+  <section class="container text-center py-3">
+    <h1>What Our Customers Are Saying</h1>
+    <p class="py-3">Join our community of fragrance lovers! Here’s what our customers have to say about their ZAMAIR
+      experience:</p>
+    <div class="swiper py-4 d-flex justify-content-center align-items-center">
+      <div class="mySwipper2">
+        <div class="swiper-wrapper">
+          <div class="card swiper-slide border-0">
+            <div class="card-body text-center px-0 px-md-4">
+              <i class="fa-solid fa-circle-user display-4" style="color: #000000;"></i>
+              <h3>Hassan Ali</h3>
+              <p class="card-title text-center "><i class="fa-solid fa-star" style="color: #FFD43B;"></i><i
+                  class="fa-solid fa-star" style="color: #FFD43B;"></i><i class="fa-solid fa-star"
+                  style="color: #FFD43B;"></i><i class="fa-solid fa-star" style="color: #FFD43B;"></i><i
+                  class="fa-solid fa-star" style="color: #FFD43B;"></i></p>
+              <p><i>“Azzaro Wanted ki fragrance itni unique hai ke har kisi ki attention grab karti hai. Daily wear ke
+                  liye perfect hai. Definitely worth the investment! ”</i></p>
+            </div>
+          </div>
+          <div class="card swiper-slide border-0">
+            <div class="card-body text-center px-0 px-md-4">
+              <i class="fa-solid fa-circle-user display-4" style="color: #000000;"></i>
+              <h3>Bilal Tariq</h3>
+              <p class="card-title text-center "><i class="fa-solid fa-star" style="color: #FFD43B;"></i><i
+                  class="fa-solid fa-star" style="color: #FFD43B;"></i><i class="fa-solid fa-star"
+                  style="color: #FFD43B;"></i><i class="fa-solid fa-star" style="color: #FFD43B;"></i><i
+                  class="fa-solid fa-star" style="color: #FFD43B;"></i></p>
+              <p><i>“Perfume ki quality buht excellent hai! Or inki delivery bohot fast hai aur packaging bhi achi he.
+                  Apko feel hota hai ek premium product mill rahi he.”</i></p>
+            </div>
+          </div>
+          <div class="card swiper-slide border-0">
+            <div class="card-body text-center px-0 px-md-4">
+              <i class="fa-solid fa-circle-user display-4" style="color: #000000;"></i>
+              <h3>Sara Hameed</h3>
+              <p class="card-title text-center "><i class="fa-solid fa-star" style="color: #FFD43B;"></i><i
+                  class="fa-solid fa-star" style="color: #FFD43B;"></i><i class="fa-solid fa-star"
+                  style="color: #FFD43B;"></i><i class="fa-solid fa-star" style="color: #FFD43B;"></i><i
+                  class="fa-solid fa-star" style="color: #FFD43B;"></i></p>
+              <p><i>“Selvish ki fragrance bohot Amazing hai! Har jaga log puchte hain ke yeh konsa perfume use kar rahi
+                  ho. Mene 2 friends ko gift kya h unko bhi buht psnd aya”</i></p>
+            </div>
+          </div>
+          <div class="card swiper-slide border-0">
+            <div class="card-body text-center px-0 px-md-4">
+              <i class="fa-solid fa-circle-user display-4" style="color: #000000;"></i>
+              <h3>Muneeb Shah</h3>
+              <p class="card-title text-center "><i class="fa-solid fa-star" style="color: #FFD43B;"></i><i
+                  class="fa-solid fa-star" style="color: #FFD43B;"></i><i class="fa-solid fa-star"
+                  style="color: #FFD43B;"></i><i class="fa-solid fa-star" style="color: #FFD43B;"></i><i
+                  class="fa-solid fa-star" style="color: #FFD43B;"></i></p>
+              <p><i>“Aventus by ZAMAIR bilkul perfect hai! Office me enter hote hi sbko frgrance feel ho jati he, aur
+                  iski projection bhi lajawab hai. Best for Office use.”</i></p>
+            </div>
+          </div>
+          <div class="card swiper-slide border-0">
+            <div class="card-body text-center px-0 px-md-4">
+              <i class="fa-solid fa-circle-user display-4" style="color: #000000;"></i>
+              <h3>Hasnain</h3>
+              <p class="card-title text-center "><i class="fa-solid fa-star" style="color: #FFD43B;"></i><i
+                  class="fa-solid fa-star" style="color: #FFD43B;"></i><i class="fa-solid fa-star"
+                  style="color: #FFD43B;"></i><i class="fa-solid fa-star" style="color: #FFD43B;"></i><i
+                  class="fa-solid fa-star" style="color: #FFD43B;"></i></p>
+              <p><i>“White Oud or Azzaro bhttt outclass iski projection, longivity sb Behtreen, Timley deliver. Highly
+                  Recommended.”</i></p>
+            </div>
+          </div>
+        </div>
+        <!-- Add Pagination -->
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+      </div>
+    </div>
+  </section>
+  <!-- REVIEWS SECTION ENDS-->
+  <!-- CONTACT SECTION STARTS -->
+  <section class="container">
+    <div class="container text-center bg-black text-light py-5 mb-4 px-md-5 rounded-5">
+      <h1 class="pb-3">Contact Us</h1>
+      <p class="px-3 px-md-5">Have questions or need assistance? Our dedicated team is ready to provide you with all the
+        support
+        <br>
+        you need. Reach out to us anytime, and we’ll get back to you as soon as possible!
+      </p>
+      <a href="./contact.html" class="btn btn-light rounded-5 px-4 py-2">Get in Touch</a>
+    </div>
+
+    <div class="row g-0">
+      <div class="col-12 col-md-7">
+        <h5 class="fw-bold px-4 py-3">Let’s keep in touch ! Get email offers & the latest news from us</h5>
+      </div>
+      <div class="col-12 col-md-5 px-3 py-2">
+        <div class="input-group mb-3">
+          <span class="input-group-text"><i class="fa-solid fa-envelope" style="color: #000000;"></i></span>
+          <input type="text" class="form-control" placeholder="Email">
+          <span class="input-group-text bg-black text-light rounded-end-5">Subscribe</span>
+        </div>
+      </div>
+    </div>
+
+  </section>
+  <!-- CONTACT SECTION ENDS -->
+  <!-- FOOTER STARTS -->
+  <section class=" footer">
+    <div class="container  px-5 px-md-0">
+      <div class="row g-0 justify-content-around py-5 border-bottom border-2 border-dark">
+        <div class=" col-12 col-md-4">
+          <img src="./img/ZAMAIR-LOGO-Black-footer.png" alt="Brand logo" class="pb-4 w-75 ">
+          <p class="pe-0 pe-md-4">Make every moment unforgettable with ZAMAIR FRAGRANCES that speak with elegance, feel
+            personal,
+            and leave a
+            lasting impression.</p>
+          <div class="d-flex gap-1 py-2">
+            <div class="bg-black p-2 d-flex align-items-center rounded-1"><i class="fa-brands fa-facebook fs-4"
+                style="color: #ffffff;"></i></div>
+            <div class="bg-black p-2 d-flex align-items-center rounded-1"><i class="fa-brands fa-whatsapp fs-4"
+                style="color: #ffffff;"></i></div>
+            <div class="bg-black p-2 d-flex align-items-center rounded-1"><i class="fa-brands fa-instagram fs-4"
+                style="color: #ffffff;"></i></div>
+            <div class="bg-black p-2 d-flex align-items-center rounded-1"><i class="fa-brands fa-tiktok fs-4"
+                style="color: #ffffff;"></i></div>
+          </div>
+        </div>
+
+        <div class="quickLink  col-12 col-md-3 d px-0 px-md-5 ">
+          <h3 class="py-3">Quick links</h3>
+          <ul style="list-style: none;" class="p-0 m-0 ">
+            <li> <i class="fa-regular fs-5 fa-greater-than" style="color: #000000;"></i><a href="./#"
+                class=" p-2">Home</a>
+            </li>
+            <li> <i class="fa-regular fs-5 fa-greater-than" style="color: #000000;"></i><a href="./shop.html"
+                class=" p-2">Shop</a>
+            </li>
+            <li> <i class="fa-regular fs-5 fa-greater-than" style="color: #000000;"></i><a href="./about.html"
+                class=" p-2">About</a>
+            </li>
+            <li> <i class="fa-regular fs-5 fa-greater-than" style="color: #000000;"></i><a href="./contact.html"
+                class=" p-2">Contact</a></li>
+          </ul>
+        </div>
+        <div class="quickLink col-12 col-md-3 ">
+          <h3 class="py-3">Contact</h3>
+          <ul style="list-style: none;" class="p-0 m-0">
+            <li><i class="fa-solid fa-location-dot " style="color: #000000;"></i> <a href="" class=" py-2 ms-2">Karachi
+                Pakistan</a></li>
+            <li><i class="fa-solid fa-phone " style="color: #000000;"></i> <a href="tel:+923181254196"
+                class=" py-2 ms-2">+92
+                3181254196</a></li>
+            <li> <i class="fa-solid fa-envelope " style="color: #000000;"></i><a href="mailto:zamairofficials@gmail.com"
+                class="py-2 ms-2">zamairofficials@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mx-auto row w-100">
+        <p class="col-12 col-md-6 text-center p-md-3 pt-2">Copyright © 2025 Zamair Fragrances | All Rights Reserved</p>
+        <p class="col-12 col-md-6 text-center p-md-3  ">Privacy Policy | Terms and Conditions | Return & Exchange Policy
+        </p>
+      </div>
+    </div>
+    </div>
+  </section>
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasRight" aria-labelledby="offcanvasRightLabel">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title fs-3" id="offcanvasRightLabel">Your Cart</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body" id="cart-body">
+      <div id="cart-items-container"></div>
+      <div class="cart-total text-end" id="cart-total">Total: Rs0</div>
+      <div class="d-grid gap-2 mt-3">
+        <a href="#" class="btn btn-primary">Check out</a>
+      </div>
+    </div>
+  </div>
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasLogin" aria-labelledby="offcanvasLoginLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title fs-3" id="offcanvasLoginLabel">Login</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <form id="loginForm">
+      <div class="mb-3">
+        <p>Don’t have an account? <a href="./" data-bs-toggle="offcanvas" data-bs-target="#offcanvasSignup"
+              aria-controls="offcanvasSignup">Sign Up</a></p>
+        <label for="loginEmail" class="form-label">Email</label>
+        <input type="email" class="form-control" id="loginEmail" required>
+      </div>
+      <div class="mb-3">
+        <label for="loginPassword" class="form-label">Password</label>
+        <input type="password" class="form-control" id="loginPassword" required>
+      </div>
+      <div class="d-grid gap-2 mt-3">
+        <button type="submit" class="btn btn-dark">Login</button>
+      </div>
+    </form>
+    <div id="loginMessage" class="mt-2 text-danger"></div>
+  </div>
+</div>
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasSignup" aria-labelledby="offcanvasSignupLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title fs-3" id="offcanvasSignupLabel">Sign Up</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <form id="signupForm">
+        <div class="mb-3">
+        <label for="userName" class="form-label">Name</label>
+        <input type="text" class="form-control" id="userName" required>
+      </div>
+      <div class="mb-3">
+        <label for="signupEmail" class="form-label">Email</label>
+        <input type="email" class="form-control" id="signupEmail" required>
+      </div>
+      <div class="mb-3">
+        <label for="SignupPassword" class="form-label">Password</label>
+        <input type="password" class="form-control" id="SignupPassword" required>
+      </div>
+      <div class="d-grid gap-2 mt-3">
+        <button type="submit" class="btn btn-dark">Sign Up</button>
+      </div>
+    </form>
+    <div id="signupMessage" class="mt-2 text-danger"></div>
+  </div>
+</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+  <script>
+      new Swiper('.card-wrapper', {
+    spaceBetween: 30,
+    loop: true,
+    pagination: { el: '.swiper-pagination', clickable: true, dynamicBullets: true },
+    navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+    breakpoints: { 0: { slidesPerView: 1 }, 768: { slidesPerView: 3 }, 1024: { slidesPerView: 5 } }
+  });
+
+  new Swiper('.mySwipper2', {
+    spaceBetween: 40,
+    loop: true,
+    pagination: { el: '.swiper-pagination', clickable: true, dynamicBullets: true },
+    navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+    breakpoints: { 0: { slidesPerView: 1 }, 768: { slidesPerView: 2 }, 1024: { slidesPerView: 2 } }
+  });
+  </script>
+  <script src="./app.js"></script>
+
+</body>
+
+</html>

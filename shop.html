@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="shortcut icon" href="./img/icon.png" type="image/x-icon">
+  <link rel="stylesheet" href="./style.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
+  <script src="https://www.gstatic.com/firebasejs/8.3.3/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.3.3/firebase-database.js"></script>
+   <script src="https://www.gstatic.com/firebasejs/8.3.3/firebase-auth.js"></script>
+
+  <title>ZAMAIR FRAGRANCES</title>
+</head>
+<body>
+  <!-- NAVBAR STARTS -->
+    <nav class="navbar navbar-expand-lg bg-body-tertiary py-0">
+    <div class="container-fluid bg-black px-5 py-2">
+      <a class="navbar-brand m-0" href="#"><img src="./img/logo.png" class="p-2" width="170" alt=""></a>
+      <button class="navbar-toggler p-0 m-0" type="button" data-bs-toggle="collapse"
+        data-bs-target="#navbarTogglerDemo02" aria-controls="navbarTogglerDemo02" aria-expanded="false"
+        aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarTogglerDemo02">
+        <ul class="navbar-nav ms-auto me-0 mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link text-white mx-2" aria-current="page" href="./index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white mx-2" href="#" style="color: goldenrod !important">Shop</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white mx-2" href="./about.html">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white mx-2" href="./contact.html">Contact</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white mx-2" data-bs-toggle="offcanvas" data-bs-target="#offcanvasLogin"
+              aria-controls="offcanvasLogin">
+              Login
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white mx-2 cart-trigger" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight"
+              aria-controls="offcanvasRight" >
+              <i class="fa-solid fa-cart-shopping" id="cartIcon" style="color:#ffffff;"></i>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <!-- NAVBAR ENDS -->
+
+  <div class="backdrop">
+    <div class="overlay p">
+      <h1 class="text-center py-4 py-md-5 text-light display-2 fw-semibold">SHOP</h1>
+    </div>
+  </div>
+
+  <div class="container my-5">
+    <div class="row g-0 justify-content-evenly">
+      <!-- cards (unchanged) -->
+      <div class="card col-12 col-md-3 p-0 my-3" style="width:16rem;">
+        <img src="./img/aventus eternity.webp" class="card-img-top" alt="...">
+        <div class="card-body px-0">
+          <p class="card-title text-center">Aventus By Zamair</p>
+          <p class="card-text text-center"><del style="text-decoration-color:red;">Rs3,850</del> <span>Rs2,999</span></p>
+          <div class="text-center">
+            <a href="#" class="btn btn-dark rounded-5 px-3 py-1 mx-1 add-to-cart" data-name="Aventus By Zamair" data-price="2999">Add to cart</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card col-12 col-md-3 p-0 my-3" style="width:16rem;">
+        <img src="./img/aventus eternity.webp" class="card-img-top" alt="...">
+        <div class="card-body px-0">
+          <p class="card-title text-center">Royal Oud By Zamair</p>
+          <p class="card-text text-center"><del style="text-decoration-color:red;">Rs3,500</del> <span>Rs2,799</span></p>
+          <div class="text-center">
+            <a href="#" class="btn btn-dark rounded-5 px-3 py-1 mx-1 add-to-cart" data-name="Royal Oud By Zamair" data-price="2799">Add to cart</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card col-12 col-md-3 p-0 my-3" style="width:16rem;">
+        <img src="./img/aventus eternity.webp" class="card-img-top" alt="...">
+        <div class="card-body px-0">
+          <p class="card-title text-center">Bleu De Chanel By Zamair</p>
+          <p class="card-text text-center"><del style="text-decoration-color:red;">Rs3,200</del> <span>Rs2,599</span></p>
+          <div class="text-center">
+            <a href="#" class="btn btn-dark rounded-5 px-3 py-1 mx-1 add-to-cart" data-name="Bleu De Chanel By Zamair" data-price="2599">Add to cart</a>
+          
+          </div>
+        </div>
+      </div>
+
+      <div class="card col-12 col-md-3 p-0 my-3" style="width:16rem;">
+        <img src="./img/aventus eternity.webp" class="card-img-top" alt="...">
+        <div class="card-body px-0">
+          <p class="card-title text-center">Sauvage By Zamair</p>
+          <p class="card-text text-center"><del style="text-decoration-color:red;">Rs3,100</del> <span>Rs2,499</span></p>
+          <div class="text-center">
+            <a href="#" class="btn btn-dark rounded-5 px-3 py-1 mx-1 add-to-cart" data-name="Sauvage By Zamair" data-price="2499">Add to cart</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card col-12 col-md-3 p-0 my-3" style="width:16rem;">
+        <img src="./img/aventus eternity.webp" class="card-img-top" alt="...">
+        <div class="card-body px-0">
+          <p class="card-title text-center">Eternity By Zamair</p>
+          <p class="card-text text-center"><del style="text-decoration-color:red;">Rs2,800</del> <span>Rs2,299</span></p>
+          <div class="text-center">
+            <a href="#" class="btn btn-dark rounded-5 px-3 py-1 mx-1 add-to-cart" data-name="Eternity By Zamair" data-price="2299">Add to cart</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card col-12 col-md-3 p-0 my-3" style="width:16rem;">
+        <img src="./img/aventus eternity.webp" class="card-img-top" alt="...">
+        <div class="card-body px-0">
+          <p class="card-title text-center">Noir By Zamair</p>
+          <p class="card-text text-center"><del style="text-decoration-color:red;">Rs3,000</del> <span>Rs2,399</span></p>
+          <div class="text-center">
+            <a href="#" class="btn btn-dark rounded-5 px-3 py-1 mx-1 add-to-cart" data-name="Noir By Zamair" data-price="2399">Add to cart</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card col-12 col-md-3 p-0 my-3" style="width:16rem;">
+        <img src="./img/aventus eternity.webp" class="card-img-top" alt="...">
+        <div class="card-body px-0">
+          <p class="card-title text-center">Aqua Di Gio By Zamair</p>
+          <p class="card-text text-center"><del style="text-decoration-color:red;">Rs3,300</del> <span>Rs2,699</span></p>
+          <div class="text-center">
+            <a href="#" class="btn btn-dark rounded-5 px-3 py-1 mx-1 add-to-cart" data-name="Aqua Di Gio By Zamair" data-price="2699">Add to cart</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card col-12 col-md-3 p-0 my-3" style="width:16rem;">
+        <img src="./img/aventus eternity.webp" class="card-img-top" alt="...">
+        <div class="card-body px-0">
+          <p class="card-title text-center">Tobacco Vanille By Zamair</p>
+          <p class="card-text text-center"><del style="text-decoration-color:red;">Rs3,600</del> <span>Rs2,899</span></p>
+          <div class="text-center">
+            <a href="#" class="btn btn-dark rounded-5 px-3 py-1 mx-1 add-to-cart" data-name="Tobacco Vanille By Zamair" data-price="2899">Add to cart</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasRight" aria-labelledby="offcanvasRightLabel">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title fs-3" id="offcanvasRightLabel">Your Cart</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body" id="cart-body">
+      <div id="cart-items-container"></div>
+      <div class="cart-total text-end" id="cart-total">Total: Rs0</div>
+      <div class="d-grid gap-2 mt-3">
+        <a href="#" class="btn btn-primary">Check out</a>
+      </div>
+    </div>
+  </div>
+   <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasLogin" aria-labelledby="offcanvasLoginLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title fs-3" id="offcanvasLoginLabel">Login</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <form id="loginForm">
+      <div class="mb-3">
+        <p>Don’t have an account? <a href="./" data-bs-toggle="offcanvas" data-bs-target="#offcanvasSignup"
+              aria-controls="offcanvasSignup">Sign Up</a></p>
+        <label for="loginEmail" class="form-label">Email</label>
+        <input type="email" class="form-control" id="loginEmail" required>
+      </div>
+      <div class="mb-3">
+        <label for="loginPassword" class="form-label">Password</label>
+        <input type="password" class="form-control" id="loginPassword" required>
+      </div>
+      <div class="d-grid gap-2 mt-3">
+        <button type="submit" class="btn btn-dark">Login</button>
+      </div>
+    </form>
+    <div id="loginMessage" class="mt-2 text-danger"></div>
+  </div>
+</div>
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasSignup" aria-labelledby="offcanvasSignupLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title fs-3" id="offcanvasSignupLabel">Sign Up</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <form id="signupForm">
+        <div class="mb-3">
+        <label for="userName" class="form-label">Name</label>
+        <input type="text" class="form-control" id="userName" required>
+      </div>
+      <div class="mb-3">
+        <label for="signupEmail" class="form-label">Email</label>
+        <input type="email" class="form-control" id="signupEmail" required>
+      </div>
+      <div class="mb-3">
+        <label for="SignupPassword" class="form-label">Password</label>
+        <input type="password" class="form-control" id="SignupPassword" required>
+      </div>
+      <div class="d-grid gap-2 mt-3">
+        <button type="submit" class="btn btn-dark">Sign Up</button>
+      </div>
+    </form>
+    <div id="signupMessage" class="mt-2 text-danger"></div>
+  </div>
+</div>
+
+  <section class="footer">
+    <div class="container px-5 px-md-0">
+      <div class="row g-0 justify-content-around py-5 border-bottom border-2 border-dark">
+        <div class="col-12 col-md-4">
+          <img src="./img/ZAMAIR-LOGO-Black-footer.png" alt="Brand logo" class="pb-4 w-75">
+          <p class="pe-0 pe-md-4">Make every moment unforgettable with ZAMAIR FRAGRANCES that speak with elegance, feel personal, and leave a lasting impression.</p>
+          <div class="d-flex gap-1 py-2">
+            <div class="bg-black p-2 d-flex align-items-center rounded-1"><i class="fa-brands fa-facebook fs-4" style="color:#ffffff;"></i></div>
+            <div class="bg-black p-2 d-flex align-items-center rounded-1"><i class="fa-brands fa-whatsapp fs-4" style="color:#ffffff;"></i></div>
+            <div class="bg-black p-2 d-flex align-items-center rounded-1"><i class="fa-brands fa-instagram fs-4" style="color:#ffffff;"></i></div>
+            <div class="bg-black p-2 d-flex align-items-center rounded-1"><i class="fa-brands fa-tiktok fs-4" style="color:#ffffff;"></i></div>
+          </div>
+        </div>
+
+        <div class="quickLink col-12 col-md-3 d px-0 px-md-5">
+          <h3 class="py-3">Quick links</h3>
+          <ul style="list-style:none;" class="p-0 m-0">
+            <li><i class="fa-regular fs-5 fa-greater-than" style="color:#000;"></i><a href="./index.html" class="p-2">Home</a></li>
+            <li><i class="fa-regular fs-5 fa-greater-than" style="color:#000;"></i><a href="#" class="p-2">Shop</a></li>
+            <li><i class="fa-regular fs-5 fa-greater-than" style="color:#000;"></i><a href="./about.html" class="p-2">About</a></li>
+            <li><i class="fa-regular fs-5 fa-greater-than" style="color:#000;"></i><a href="./contact.html" class="p-2">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="quickLink col-12 col-md-3">
+          <h3 class="py-3">Contact</h3>
+          <ul style="list-style:none;" class="p-0 m-0">
+            <li><i class="fa-solid fa-location-dot" style="color:#000;"></i><a href="" class="py-2 ms-2">Karachi Pakistan</a></li>
+            <li><i class="fa-solid fa-phone" style="color:#000;"></i><a href="tel:+923181254196" class="py-2 ms-2">+92 3181254196</a></li>
+            <li><i class="fa-solid fa-envelope" style="color:#000;"></i><a href="mailto:zamairofficials@gmail.com" class="py-2 ms-2">zamairofficials@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mx-auto row w-100">
+        <p class="col-12 col-md-6 text-center p-md-3 pt-2">Copyright © 2025 Zamair Fragrances | All Rights Reserved</p>
+        <p class="col-12 col-md-6 text-center p-md-3">Privacy Policy | Terms and Conditions | Return & Exchange Policy</p>
+      </div>
+    </div>
+  </section>
+
+<script src="./app.js"></script>
+</body>
+</html>
